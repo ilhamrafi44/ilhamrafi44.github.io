@@ -64,13 +64,17 @@ window.I18N = {
     "w3.s3.k":"TICKETING",
     "w3.s3.h":"Built for a queue, not for a demo",
 
+    "w3.s4.k":"EDTECH",
+    "w3.s4.h":"Remembering is a scheduling problem",
+
 
     "w3.s1.one":"An ISP is three businesses in one trench coat: a network, a subscription, and a payment processor. The interesting part was keeping them in one system without letting any of them corrupt the others.",
     "w3.s2.one":"Somebody has to prove that what the gateway thinks happened, what the bank says happened, and what the back office recorded are the same three things.",
     "w3.s3.one":"A park gate is not a web form. The queue does not wait, and a forged ticket has to be refused while the person holding it is standing there.",
+    "w3.s4.one":"A medical exam is lost on the card you read once and never saw again. So the app decides when each card comes back, shows the next interval on every button before you press it, and sells access per exam period, because an exam has a date and a subscription does not.",
     "w3.label":"WORLD 3",
     "w3.h":"The Dirt",
-    "w3.deck":"Three systems, dug out and cut open. The problem, the decision, the part that was hard.",
+    "w3.deck":"Four systems, dug out and cut open. The problem, the decision, the part that was hard.",
 
     "st.live":"LIVE",
     "st.archived":"ARCHIVED",
@@ -100,6 +104,7 @@ window.I18N = {
     "chr.elt":"Licensed Umrah and Hajj travel agency. Built the agency platform end to end.",
     "chr.tai":"Coconut-shell charcoal exporter. Trilingual site and a sales CRM with 2FA and audit trails.",
     "chr.tvr":"Maintained the front end of tvri.go.id and did full stack work on newstvri.com.",
+    "chr.v.osl":"Medical flashcard PWA for UKNPDPD exam prep, built end to end.",
     "chr.v.pro":"Laravel LMS for workforce training.",
     "chr.v.ts":"Ticketing site, back office and an Expo gate-checker app.",
     "chr.v.ark":"Multi-language job portal placing Indonesian workers in Japan.",
@@ -191,13 +196,17 @@ window.I18N = {
     "w3.s3.k":"TIKET",
     "w3.s3.h":"Dibangun buat antrean, bukan buat demo",
 
+    "w3.s4.k":"EDTECH",
+    "w3.s4.h":"Hafalan itu urusan jadwal, bukan urusan rajin",
+
 
     "w3.s1.one":"ISP itu tiga bisnis numpuk jadi satu: jaringan, langganan, dan pemroses pembayaran. Bagian serunya: naruh ketiganya di satu sistem tanpa ada yang ngerusak yang lain.",
     "w3.s2.one":"Harus ada yang bisa buktiin bahwa versi gateway, versi bank, dan versi back office itu tiga hal yang sama persis.",
     "w3.s3.one":"Gerbang taman bukan form web. Antreannya nggak nunggu, dan tiket palsu harus ditolak pas orangnya masih berdiri di depan lu.",
+    "w3.s4.one":"Ujian kedokteran kalahnya bukan di materi yang kurang, tapi di kartu yang cuma dibaca sekali terus nggak pernah ketemu lagi. Jadi aplikasinya yang ngatur kapan tiap kartu balik, jadwal berikutnya udah kelihatan di tombol sebelum lu mencet, dan aksesnya dijual per periode ujian. Soalnya ujian ada tanggalnya. Langganan nggak.",
     "w3.label":"WORLD 3",
     "w3.h":"Lapisan Tanah",
-    "w3.deck":"Tiga sistem, digali dan dibelah. Masalahnya, keputusannya, dan bagian yang bikin pusing.",
+    "w3.deck":"Empat sistem, digali dan dibelah. Masalahnya, keputusannya, dan bagian yang bikin pusing.",
 
     "st.live":"JALAN",
     "st.archived":"ARSIP",
@@ -227,6 +236,7 @@ window.I18N = {
     "chr.elt":"Biro perjalanan Umrah dan Haji berizin. Bangun platformnya dari nol sampai jalan.",
     "chr.tai":"Eksportir arang batok kelapa. Situs tiga bahasa dan CRM penjualan dengan 2FA dan audit trail.",
     "chr.tvr":"Ngerawat front end tvri.go.id dan garap full stack newstvri.com.",
+    "chr.v.osl":"PWA flashcard kedokteran buat persiapan UKNPDPD, dibangun dari nol sampai live.",
     "chr.v.pro":"LMS Laravel buat pelatihan tenaga kerja.",
     "chr.v.ts":"Situs tiket, back office, dan aplikasi gate-checker Expo.",
     "chr.v.ark":"Portal lowongan multibahasa buat nyalurin pekerja Indonesia ke Jepang.",

@@ -18,6 +18,7 @@ const OUT = path.join(ROOT, 'assets', 'shots');
 
 const SITES = [
   ['sblnet',     'https://sblnet.id'],
+  ['oslera',     'https://oslera.id'],
   ['bigprop',    'https://bigproperty.online'],
   ['whitebox',   'https://propertywhitebox.com'],
   ['itoya',      'https://itoya.my.id'],

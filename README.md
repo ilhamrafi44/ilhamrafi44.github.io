@@ -30,7 +30,7 @@ pays for itself at the chronology: deeper is older, exactly like geological
 strata, so eleven years of work reads as rock layers.
 
 Six worlds: **Surface** (the character sheet), **Workshop** (the arsenal),
-**The Dirt** (three war stories), **The Mines** (everything shipped),
+**The Dirt** (four war stories), **The Mines** (everything shipped),
 **Strata** (the chronology), **Core** (contact).
 
 ## The two rules everything obeys

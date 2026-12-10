@@ -112,6 +112,8 @@
     border-top: 9px solid var(--ore-cyan); border-bottom: 0;
   }
   .flow--out { gap: 7px; }
+  /* in a column the 190px basis above becomes a height */
+  .flow--out .flow__n { flex: 0 0 auto; }
 }
 
 /* ── the real screens ── */
@@ -305,7 +307,7 @@ a.post__c:hover .post__v { color: var(--gold); }
 .colophon p { margin: 0 0 5px; }
 .colophon__c { margin-top: 11px; font: 400 var(--t-pixel-xs)/1.6 var(--f-pixel); color: var(--muted-on-ink); }
 
-/* The three that have a full case study in World 3 are larger and link back
+/* The four that have a full case study in World 3 are larger and link back
    up to it — hierarchy, not omission. Everything else stays uniform. */
 @media (min-width: 620px) { .ore-tile--featured { grid-column: span 2; } }
 .ore-tile--featured { border-color: var(--gold); box-shadow: 5px 5px 0 var(--ink); }
