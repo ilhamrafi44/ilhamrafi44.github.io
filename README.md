@@ -1,7 +1,7 @@
 # ilhamrafi44.github.io — The World
 
 Portfolio for **Muhammad Ilham Rafiannandha** ("Bonsky"), built as a side-view
-game world you dig down through. Live at **https://ilhamrafi44.github.io**
+game world you dig down through. Live at **https://ilhamrafi.cv**
 
 Static. No build step, no bundler, no package manager — GitHub Pages serves
 these files exactly as they are.
