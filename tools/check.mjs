@@ -182,6 +182,19 @@ checks.defaults = async () => {
   }
 };
 
+// The pixel sprites are drawn in tools/sprites.txt and generated into
+// index.html; an edit to one without the other is invisible until it ships.
+checks.sprites = async () => {
+  const { execFileSync } = await import('node:child_process');
+  try {
+    execFileSync(process.execPath, [path.join(ROOT, 'tools/sprites.mjs'), '--check'], { encoding: 'utf8', cwd: ROOT });
+    return { pass: true, detail: 'index.html sprites match tools/sprites.txt' };
+  } catch (e) {
+    const out = `${e.stdout || ''}${e.stderr || ''}`.trim().split('\n').slice(0, 6).join(' | ');
+    return { pass: false, detail: out || 'sprites --check failed' };
+  }
+};
+
 checks.i18n = async () => {
   const I = dictionaries();
   if (!I || !I.en || !I.id) return { pass: false, detail: 'window.I18N.en / .id not found' };

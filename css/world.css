@@ -23,7 +23,15 @@
 }
 .hud__l { display: flex; align-items: center; gap: clamp(8px, 2vw, 15px); min-width: 0; }
 .hud__name { color: var(--gold); }
-.hud__hp { font-family: var(--f-body); font-size: 11px; color: #FF5C7A; letter-spacing: 1px; }
+.hud__hp { display: inline-flex; align-items: center; gap: 2px; }
+.hud__hp svg { width: 14px; height: auto; display: block; }
+.hud__lives { font: 400 var(--t-pixel-sm)/1 var(--f-pixel); color: #FF5C7A; margin-left: 3px; }
+.hud__lives:empty { display: none; }
+.hud__gems { display: inline-flex; align-items: center; gap: 5px; color: var(--ore-cyan); white-space: nowrap; }
+.hud__gems svg { width: 18px; height: auto; display: block; }
+.hud__gems b { font-weight: 400; color: var(--cream); font-variant-numeric: tabular-nums; }
+.hud__depth { color: var(--gold); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hud__depth:empty { display: none; }
 .hud__world { color: var(--ore-cyan); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hud__r { display: flex; align-items: center; gap: 5px; flex: none; }
 
@@ -105,11 +113,12 @@
 #world5 { background-color: var(--cave-stone); }
 #world6 { background-color: var(--deep); }
 
-/* the material, visible but never bright enough to fight the text */
-#world3, #world4, #world5 {
-  background-image: radial-gradient(rgba(255,246,229,.055) 1.6px, transparent 1.8px);
-  background-size: 11px 11px;
-}
+/* The material, visible but never bright enough to fight the text: pebbles in
+   the dirt, chipped blocks in the stone, sediment in the strata. Irregular on
+   purpose; a uniform dot grid reads as a template, not as ground. */
+#world3 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' shape-rendering='crispEdges'%3E%3Cg fill='%23FFF6E5' fill-opacity='.06'%3E%3Cpath d='M6 9h5v3H6zM40 4h3v2h-3zM22 31h6v3h-6zM55 25h3v3h-3zM9 51h4v2H9zM36 55h5v3h-5zM61 60h2v2h-2zM48 41h3v2h-3z'/%3E%3C/g%3E%3Cg fill='%23000' fill-opacity='.28'%3E%3Cpath d='M6 12h5v1H6zM22 34h6v1h-6zM55 28h3v1h-3zM36 58h5v1h-5z'/%3E%3C/g%3E%3C/svg%3E"); }
+#world4 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='64' shape-rendering='crispEdges'%3E%3Cg fill='%23FFF6E5' fill-opacity='.045'%3E%3Cpath d='M0 0h30v2H0zM34 0h20v2H34zM58 0h38v2H58zM20 2h2v14h-2zM70 2h2v12h-2zM0 32h12v2H0zM16 32h44v2H16zM64 32h32v2H64zM46 34h2v14h-2zM88 34h2v10h-2zM8 18h3v2H8zM80 50h3v2h-3z'/%3E%3C/g%3E%3C/svg%3E"); }
+#world5 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='48' shape-rendering='crispEdges'%3E%3Cg fill='%23FFF6E5' fill-opacity='.04'%3E%3Cpath d='M0 6h40v3H0zM40 7h50v3H40zM90 6h70v3H90zM0 30h60v2H0zM60 29h45v2H60zM105 30h55v2h-55z'/%3E%3C/g%3E%3C/svg%3E"); }
 
 /* The page shell is the content column; the ground must span the viewport. */
 .page { max-width: none; padding: 0; }
@@ -137,6 +146,9 @@
   position: absolute; inset: 0; z-index: 1;
   pointer-events: none; display: block;
 }
+/* .world > * caps every child at the content column. The ground is not
+   content: it spans the viewport, so the gutters are where things get buried. */
+.world > .terrain { max-width: none; margin: 0; }
 .terrain > i { position: absolute; display: block; }
 
 /* ── sky furniture ── */
@@ -144,11 +156,11 @@
   right: clamp(18px, 7vw, 92px); top: clamp(58px, 9vw, 104px);
   width: clamp(30px, 5vw, 52px); aspect-ratio: 1;
   background: var(--gold); border: var(--bw) solid var(--ink);
-  box-shadow: 0 0 36px 13px rgba(255,199,0,.4);
+  box-shadow: 0 0 0 7px rgba(255,199,0,.3), 0 0 0 15px rgba(255,199,0,.13);
 }
 :root[data-theme="night"] .sun {
   background: #E8E4D4;
-  box-shadow: 0 0 30px 10px rgba(232,228,212,.26);
+  box-shadow: 0 0 0 7px rgba(232,228,212,.16), 0 0 0 15px rgba(232,228,212,.07);
   clip-path: polygon(0 0,100% 0,100% 100%,0 100%,0 0,62% 0,62% 100%,0 100%);
 }
 
@@ -164,12 +176,18 @@
   /* sit the lump so its own bottom border lands under the body's top border */
   clip-path: inset(0 0 var(--bw) 0);
 }
-.cloud--a { left: 5%;  top: clamp(74px, 11vw, 132px); width: 62px; height: 17px; }
+.cloud { left: -90px; transform: translateX(var(--rest, 0)); }
+.cloud--a { top: clamp(74px, 11vw, 132px); width: 62px; height: 17px; }
 .cloud--a::before { width: 34px; height: 21px; top: -21px; left: 12px; }
-.cloud--b { right: 26%; top: clamp(126px, 17vw, 206px); width: 44px; height: 14px; }
+.cloud--b { top: clamp(126px, 17vw, 206px); width: 44px; height: 14px; }
 .cloud--b::before { width: 25px; height: 18px; top: -18px; left: 10px; }
-.cloud--c { left: 8%;  top: clamp(40px, 6vw, 76px); width: 50px; height: 15px; }
+.cloud--c { top: clamp(40px, 6vw, 76px); width: 50px; height: 15px; }
 .cloud--c::before { width: 28px; height: 19px; top: -19px; left: 11px; }
+/* far clouds: smaller and paler, so the sky has depth before anything moves */
+.cloud--d { top: clamp(34px, 5vw, 62px); width: 36px; height: 10px; opacity: .7; }
+.cloud--d::before { width: 20px; height: 13px; top: -13px; left: 8px; }
+.cloud--e { top: clamp(96px, 13vw, 150px); width: 40px; height: 11px; opacity: .75; }
+.cloud--e::before { width: 22px; height: 14px; top: -14px; left: 9px; }
 
 /* ── the grass line: where the sky stops and the digging starts ── */
 #world3::before {
@@ -179,38 +197,40 @@
   box-shadow: inset 0 5px 0 var(--grass-lit);
 }
 /* a little soil hanging off the underside of the turf */
+/* the drips are a drawn shape, masked so they take the theme's grass colour */
 #world3::after {
   content: ''; position: absolute; inset: 20px 0 auto 0; z-index: 3; height: 14px;
-  background:
-    linear-gradient(90deg, var(--grass) 0 14px, transparent 14px) 0 0/46px 14px repeat-x,
-    linear-gradient(90deg, transparent 0 26px, var(--grass) 26px 34px, transparent 34px) 0 0/46px 7px repeat-x;
+  background: var(--grass);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='14' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h9v5H0zM9 0h5v10H9zM14 0h12v4H14zM26 0h6v13h-6zM32 0h10v6H32zM42 0h4v9h-4zM46 0h13v3H46zM59 0h5v7h-5z'/%3E%3C/svg%3E") 0 0/64px 14px repeat-x;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='14' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h9v5H0zM9 0h5v10H9zM14 0h12v4H14zM26 0h6v13h-6zM32 0h10v6H32zM42 0h4v9h-4zM46 0h13v3H46zM59 0h5v7h-5z'/%3E%3C/svg%3E") 0 0/64px 14px repeat-x;
 }
 
 /* ── torches: the underground light source ── */
 .torch { width: 8px; height: 22px; background: var(--dirt-dk); border: 2px solid var(--ink); }
-.torch::after {
-  content: ''; position: absolute; top: -15px; left: -6px;
-  width: 19px; aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle, #FFE066, var(--torch) 54%, transparent 72%);
-  opacity: var(--torch-glow);
+.torch::after, .torch::before {
+  content: ''; position: absolute; left: 50%; translate: -50% 0;
+  clip-path: polygon(30% 0, 70% 0, 70% 20%, 100% 20%, 100% 100%, 0 100%, 0 20%, 30% 20%);
 }
+.torch::after { top: -16px; width: 12px; height: 15px; background: var(--torch); opacity: var(--torch-glow); }
+.torch::before { top: -10px; width: 6px; height: 8px; background: #FFE066; z-index: 1; }
 .torch--a { left: 4%;  top: 16%; }
 .torch--b { right: 6%; top: 24%; }
-.torch--c { left: 7%;  top: 20%; }
+.torch--c { left: 3%;  top: 20%; }
 
 /* ── ore: buried colour ── */
 .ore {
   width: 13px; aspect-ratio: 1; transform: rotate(45deg);
   background: var(--ore-cyan); border: 2px solid var(--ink);
-  box-shadow: 0 0 10px var(--ore-cyan);
 }
-.ore--b, .ore--d, .ore--f { background: var(--ore-mag); box-shadow: 0 0 10px var(--ore-mag); }
-.ore--a { left: 7%;   bottom: 22%; }
-.ore--b { left: 12%;  bottom: 14%; }
-.ore--c { right: 11%; bottom: 30%; }
-.ore--d { right: 17%; bottom: 20%; }
-.ore--e { left: 5%;   bottom: 26%; }
-.ore--f { right: 9%;  bottom: 16%; }
+.ore::after { content: ''; position: absolute; top: 1px; left: 1px; width: 3px; height: 3px; background: #fff; }
+.ore--b, .ore--d, .ore--f { background: var(--ore-mag); }
+/* in the gutters, where the ground shows; the content column is not ground */
+.ore--a { left: 2.4%;  bottom: 22%; }
+.ore--b { left: 5%;    bottom: 14%; }
+.ore--c { right: 2.6%; bottom: 30%; }
+.ore--d { right: 5.2%; bottom: 20%; }
+.ore--e { left: 3%;    bottom: 26%; }
+.ore--f { right: 3.6%; bottom: 16%; }
 
 /* ── night dims the whole underground a little further ── */
 .world:not(.world--surface) .terrain::after {
@@ -229,22 +249,188 @@
 @keyframes glint { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.45); } }
 
 /* ═══════════════════════════════════════════════════════════
+   The living world. Pixel sprites from tools/sprites.txt, drawn at whole
+   multiples of their grid so the pixels stay square. All of it lives in the
+   aria-hidden terrain layers, behind the content and mostly in the gutters:
+   the ground is something you dig past, never something you read through.
+   ═══════════════════════════════════════════════════════════ */
+.px { position: absolute; display: block; left: var(--x, auto); right: var(--xr, auto); top: var(--y, auto); overflow: visible; }
+
+/* ── sky ── */
+.star { width: 15px; display: none; }
+:root[data-theme="night"] .star { display: block; }
+
+.terrain > .flock {
+  position: absolute; left: -140px; top: var(--y);
+  display: flex; gap: 14px; transform: translateX(var(--rest, 0));
+}
+.bird { width: 27px; display: block; }
+.bird:nth-child(2) { margin-top: 12px; }
+.bird:nth-child(3) { margin-top: 5px; width: 18px; }
+.bird .f2 { opacity: 0; }
+
+/* the hut that holds the routers, the fibre, the tower that carries the
+   signal: the sky furniture the spec always meant to sit beside the sheet */
+.island {
+  position: absolute; right: clamp(20px, 7vw, 130px); top: clamp(150px, 23vh, 250px);
+  width: 240px;   /* 4x the 60px grid; 5x on wide screens */
+}
+@media (min-width: 1280px) { .island { width: 300px; } }
+/* 1024 to 1100: the sheet leaves ~300px of sky; 3x keeps clear of it */
+@media (max-width: 1099px) { .island { width: 180px; right: 16px; } }
+/* Ink lines vanish into a night sky; the sky things take a moonlit outline. */
+:root[data-theme="night"] .island,
+:root[data-theme="night"] .flock { --ink: #6B7A99; }
+
+/* ── the turf: grass growing up from the line where the sky stops. Outside
+   the terrain layer on purpose: it is rooted in the ground, and the ground
+   is the one thing parallax never moves. ── */
+.world > .turf { position: absolute; z-index: 1; inset: auto 0 0 0; height: 21px; max-width: none; margin: 0; pointer-events: none; }
+.tuft { width: 21px; top: auto; bottom: 0; }
+.flower { width: 15px; top: auto; bottom: 0; }
+
+/* ── underground ── */
+.root { width: 9px; top: 34px; }
+.bone { width: 48px; rotate: var(--r, 0deg); }
+.ammonite { width: 44px; rotate: var(--r, 0deg); }
+.crystal { width: 44px; }
+.sparkle { width: 21px; }
+
+/* the core runs hot. Like the turf, it is ground: outside the parallax layer. */
+.world > .lava {
+  position: absolute; z-index: 1; inset: auto 0 0 0; height: 22px; max-width: none; margin: 0; pointer-events: none;
+  background: linear-gradient(var(--gold) 0 5px, var(--torch) 5px);
+  border-top: var(--bw) solid var(--ink);
+}
+.lava::before {
+  content: ''; position: absolute; inset: -9px 0 auto 0; height: 6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='6' shape-rendering='crispEdges'%3E%3Cpath fill='%23FF8C1A' d='M0 3h12v3H0zM2 1h8v2H2zM4 0h4v1H4zM18 4h6v2h-6zM19 3h4v1h-4z'/%3E%3C/svg%3E") 0 0/30px 6px repeat-x;
+}
+.bubble { width: 12px; top: auto; bottom: 16px; opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cloud {
+    animation: drift var(--dur, 120s) linear infinite;
+    animation-delay: calc(var(--dur, 120s) * var(--phase, 0) * -1);
+  }
+  .flock { animation: fly 30s linear infinite; animation-delay: -6s; }
+  .bird .f1 { animation: flap-a .5s steps(1) infinite; }
+  .bird .f2 { animation: flap-b .5s steps(1) infinite; }
+  .bird:nth-child(2) .f1, .bird:nth-child(2) .f2 { animation-delay: -.17s; }
+  .bird:nth-child(3) .f1, .bird:nth-child(3) .f2 { animation-delay: -.33s; }
+
+  .island { animation: bob 4.8s ease-in-out infinite alternate; }
+  .isl-led { animation: led 1.6s steps(1) infinite; }
+  .isl-sig { animation: sig 2.4s steps(1) infinite; }
+  .isl-sig2 { animation-delay: .3s; } .isl-sig3 { animation-delay: .6s; }
+  .isl-blink { animation: rack 1.1s steps(1) infinite; }
+
+  .star { animation: twinkle 2.6s steps(1) infinite; animation-delay: var(--d, 0s); }
+  .sparkle { animation: glimmer 3.4s steps(1) infinite; animation-delay: var(--d, 0s); }
+  .bubble { animation: rise var(--dur, 4s) steps(8) infinite; animation-delay: var(--d, 0s); }
+}
+/* motion off: bubbles are an event, not furniture */
+@media (prefers-reduced-motion: reduce) { .bubble { display: none; } }
+
+@keyframes drift   { from { transform: translateX(0); } to { transform: translateX(calc(100vw + 180px)); } }
+@keyframes fly     { 0% { transform: translateX(0); } 62%, 100% { transform: translateX(calc(100vw + 300px)); } }
+@keyframes flap-a  { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes flap-b  { 0% { opacity: 0; } 50% { opacity: 1; } }
+@keyframes bob     { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+@keyframes led     { 0%, 55% { opacity: 1; } 56%, 100% { opacity: .15; } }
+@keyframes sig     { 0% { opacity: 0; } 14% { opacity: 1; } 72% { opacity: 0; } }
+@keyframes rack    { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+@keyframes glimmer { 0%, 64%, 100% { transform: scale(0); } 72% { transform: scale(1); } 84% { transform: scale(.55); } }
+@keyframes rise    { 0% { transform: translateY(0); opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(-64px); opacity: 0; } }
+
+/* A world off screen does not animate. app.js marks it asleep. */
+.world.is-asleep :is(.terrain, .lava) *,
+.world.is-asleep :is(.terrain, .lava) *::before,
+.world.is-asleep :is(.terrain, .lava) *::after,
+.world.is-asleep .gem svg { animation-play-state: paused; }
+
+/* The HUD's pause button: every loop on the page stops where it is (WCAG
+   2.2.2). motion.js pauses its own endless tweens on the same signal. */
+html.is-still *, html.is-still *::before, html.is-still *::after { animation-play-state: paused !important; }
+.ic--play { display: none; }
+html.is-still .ic--pause { display: none; }
+html.is-still .ic--play { display: inline; }
+
+/* the island needs the room beside the sheet; below that it would crowd it */
+@media (max-width: 900px) { .island { display: none; } }
+/* Buried things need a gutter to be buried in. Below ~1360px the content
+   column reaches the edge, and anything there would sit behind the text. */
+.far, .sparkle { display: none; }
+@media (min-width: 1360px) { .far, .sparkle { display: block; } }
+@media (max-width: 720px) { .tuft:nth-child(even) { display: none; } }
+
+/* ═══════════════════════════════════════════════════════════
    Cimol. Orange, four poses, drawn as SVG so she recolours with the
    theme and stays sharp at any size.
    ═══════════════════════════════════════════════════════════ */
 .cat { display: block; fill: none; }
 .cat use { pointer-events: none; }
 
-/* walking the ground line; Task 12 drives --walk from scroll progress */
+/* Cimol, the player. The button carries her along the ground line (--walk is
+   scroll progress, set by motion.js); the drawing inside is what GSAP turns,
+   steps and sways. Two layers so neither overwrites the other's transform:
+   when it was one element, GSAP's inline transform pinned her to the left
+   edge and she never walked anywhere. */
 .rider {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 150;
   height: 0; pointer-events: none;
 }
-.cat--rider {
-  width: 54px; height: 32px;
-  position: absolute; bottom: max(8px, env(safe-area-inset-bottom)); left: 0;
+.rider__cat {
+  position: absolute; left: 0; bottom: max(4px, env(safe-area-inset-bottom));
+  width: 62px; height: 46px; padding: 0; border: 0; background: none;
+  pointer-events: auto; cursor: pointer;
   transform: translateX(calc(var(--walk, 0) * (100vw - 62px)));
 }
+.rider__cat:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.rider.is-moving .rider__cat { pointer-events: none; }
+.cat--rider { position: absolute; left: 4px; bottom: 4px; width: 54px; height: 32px; }
+.cat--nap { display: none; position: absolute; left: 0; bottom: 4px; width: 62px; height: 31px; }
+.rider.is-napping .cat--rider { display: none; }
+.rider.is-napping .cat--nap { display: block; }
+
+/* underground she wears the helmet; app.js knows which world you are in */
+.c-helmet { display: none; }
+.rider.is-under .c-helmet { display: inline; }
+
+/* what she says: anchored to her, and flipped to her left past the middle so
+   it never leaves the screen */
+.rider__say {
+  position: absolute; bottom: 62px; left: 6px;
+  transform: translateX(calc(var(--walk, 0) * (100vw - 12px - 100%)));
+  width: max-content; max-width: min(250px, calc(100vw - 24px));
+  margin: 0; padding: 9px 11px;
+  font: 500 13px/1.4 var(--f-body); color: var(--ink); text-wrap: pretty;
+  background: var(--cream); border: var(--bw) solid var(--ink); box-shadow: var(--shadow-sm);
+  transform-origin: calc(23px + var(--walk, 0) * (100% - 44px)) 100%;
+}
+.rider__say:empty { display: none; }
+/* the tail points at her, from whichever side the bubble opened on */
+.rider__say::after {
+  content: ''; position: absolute; top: 100%;
+  left: calc(16px + var(--walk, 0) * (100% - 44px));
+  width: 14px; height: 10px; margin-top: var(--bw);
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 100% 34%, 66% 34%, 66% 67%, 33% 67%, 33% 100%, 0 100%);
+}
+/* underground the ground is dark, so the ink tail would vanish into it */
+.rider.is-under .rider__say::after { background: var(--cream); }
+
+.rider__z { display: none; position: absolute; left: 40px; bottom: 30px; }
+.rider__z i { position: absolute; font: 400 var(--t-pixel-md)/1 var(--f-pixel); font-style: normal; color: var(--ink); }
+.rider__z i:nth-child(2) { left: 8px; bottom: 9px; }
+.rider__z i:nth-child(3) { left: 16px; bottom: 18px; }
+.rider.is-napping .rider__z { display: block; }
+
+.rider__dirt { position: absolute; left: 6px; bottom: 6px; }
+.rider__dirt i { position: absolute; width: 5px; height: 5px; background: var(--dirt); border: 1px solid var(--ink); opacity: 0; }
+.rider__dirt i:nth-child(2) { left: 6px; }
+.rider__dirt i:nth-child(3) { left: -4px; }
 
 .cat--sheet {
   width: clamp(52px, 8vw, 78px); aspect-ratio: 150 / 156;
@@ -286,7 +472,64 @@
 @keyframes wave  { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(16deg); } }
 @keyframes blink { 0%, 95% { transform: scaleY(1); } 96%, 100% { transform: scaleY(.12); } }
 @keyframes step  { 0% { transform: translateY(0); } 100% { transform: translateY(-4px); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* translate and scale, not transform: GSAP owns the drawing's transform */
+  .rider__cat.is-hop .cat--rider, .rider__cat.is-hop .cat--nap { animation: hop .42s var(--snap); }
+  .rider__say:not(:empty) { animation: say-in .2s var(--snap); }
+  .rider.is-napping .rider__z i { animation: snooze 2.4s steps(6) infinite; }
+  .rider.is-napping .rider__z i:nth-child(2) { animation-delay: .8s; }
+  .rider.is-napping .rider__z i:nth-child(3) { animation-delay: 1.6s; }
+  .rider.is-under.is-moving .rider__dirt i { animation: kick .42s steps(3) infinite; }
+  .rider.is-under.is-moving .rider__dirt i:nth-child(2) { animation-delay: .14s; }
+  .rider.is-under.is-moving .rider__dirt i:nth-child(3) { animation-delay: .28s; }
+}
+@keyframes hop    { 0%, 100% { translate: 0 0; } 40% { translate: 0 -14px; } }
+@keyframes say-in { from { scale: .86; opacity: 0; } to { scale: 1; opacity: 1; } }
+@keyframes snooze { 0% { translate: 0 0; opacity: 0; } 20% { opacity: 1; } 100% { translate: 6px -14px; opacity: 0; } }
+@keyframes kick   { 0% { translate: 0 0; opacity: 1; } 100% { translate: -12px -14px; opacity: 0; } }
 .cat .c-eye { transform-origin: center; }
+
+
+/* ═══════════════════════════════════════════════════════════
+   The game. One gem per world, sitting in the empty band at the bottom of
+   each world, where it covers nothing at any width. Pick them up; the HUD
+   counts them and the toast marks what you have done.
+   ═══════════════════════════════════════════════════════════ */
+.world > .gem {
+  position: absolute; z-index: 3; left: var(--gx); bottom: clamp(10px, 2.2vw, 26px);
+  width: 44px; height: 44px; max-width: none; margin: 0 0 0 -22px;
+  display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer;
+}
+.world > .gem--lift { bottom: calc(clamp(10px, 2.2vw, 26px) + 24px); }
+.gem svg { width: 27px; height: 24px; display: block; transition: scale .15s var(--snap); }
+.gem:focus-visible svg { scale: 1.18; }
+@media (hover: hover) and (pointer: fine) { .gem:hover svg { scale: 1.18; } }
+.gem:active svg { scale: .92; }
+.gem.is-got { opacity: 0; pointer-events: none; }
+.gem.is-gone { visibility: hidden; }
+
+.toast {
+  position: fixed; z-index: 190; pointer-events: none; right: max(12px, env(safe-area-inset-right)); top: 62px;
+  width: min(300px, calc(100vw - 24px)); margin: 0;
+  background: var(--cream); color: var(--ink);
+  border: var(--bw) solid var(--ink); box-shadow: var(--shadow-sm);
+}
+.toast:empty { display: none; }
+.toast b {
+  display: block; padding: 6px 10px; background: var(--ink); color: var(--gold);
+  font: 400 var(--t-pixel-sm)/1.4 var(--f-pixel); font-weight: 400;
+}
+.toast span { display: block; padding: 9px 10px 10px; font: 500 13px/1.45 var(--f-body); text-wrap: pretty; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .gem svg { animation: gem-bob 2.4s steps(1) infinite; }
+  .gem.is-got { animation: grab .45s var(--snap) both; }
+  .toast:not(:empty) { animation: toast-in .28s var(--snap); }
+}
+@keyframes gem-bob  { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3px; } }
+@keyframes grab     { 0% { scale: 1; opacity: 1; } 100% { scale: 1.8; opacity: 0; translate: 0 -26px; } }
+@keyframes toast-in { from { translate: 0 -10px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
 
 /* ═══════════════════════════════════════════════════════════
    Boot screen.
@@ -301,10 +544,7 @@ html.booting .boot {
   display: grid; place-items: center;
   position: fixed; inset: 0; z-index: 900;
   background: var(--deep);
-  background-image:
-    linear-gradient(180deg, rgba(74,144,226,.16), transparent 45%),
-    radial-gradient(rgba(255,246,229,.06) 1.4px, transparent 1.6px);
-  background-size: 100% 100%, 13px 13px;
+  background-image: linear-gradient(180deg, rgba(74,144,226,.16), transparent 45%);
 }
 html.booted .boot { display: none; }
 html.booting:not(.booted) body { overflow: hidden; }

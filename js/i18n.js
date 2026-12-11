@@ -137,7 +137,34 @@ window.I18N = {
 
     "w6.label":"WORLD 6",
     "w6.h":"Core",
-    "w6.deck":"The bottom of the world. Write to him here."
+    "w6.deck":"The bottom of the world. Write to him here.",
+
+    "cat.pet":"Pet Cimol",
+    "cat.wake":"Mrrp. I was not asleep.",
+    "cat.w1.a":"He's open to work. I'm open to snacks.",
+    "cat.w1.b":"You scroll, I walk. That is the whole job.",
+    "cat.w2.a":"Every tool on this wall has been on fire at least once.",
+    "cat.w2.b":"The router is the warm box. I sleep on it.",
+    "cat.w3.a":"Careful. Production is down here.",
+    "cat.w3.b":"Twenty-seven modules. Not one of them feeds the cat.",
+    "cat.w4.a":"Some of these are behind a login. I have seen inside. No comment.",
+    "cat.w4.b":"Shiny things down here. Finders keepers.",
+    "cat.w5.a":"The deeper you dig, the older the bugs.",
+    "cat.w5.b":"Eleven roles. Zero naps. I do not understand him.",
+    "cat.w6.a":"Bottom of the world. Hire him and my food gets better.",
+    "cat.w6.b":"Write to him. I tried typing once. It was mostly the letter J.",
+
+    "hud.gems":"Gems found",
+    "gem.take":"Pick up a gem",
+    "ach.label":"ACHIEVEMENT",
+    "ach.g1":"First gem. There are more down there.",
+    "ach.all":"Every gem in the world. Nothing left buried.",
+    "ach.core":"Reached the Core. Most visitors stop at the sheet.",
+    "ach.pet":"Pet the cat. She will remember this.",
+    "ach.cv":"Took the CV. The one format recruiters trust.",
+    "ach.konami":"Thirty lives. Some habits never leave.",
+    "gem.got":"Gem taken",
+    "hud.still":"Pause animation"
   },
 
   id: {
@@ -269,6 +296,33 @@ window.I18N = {
 
     "w6.label":"WORLD 6",
     "w6.h":"Inti",
-    "w6.deck":"Dasar dunia. Surat masuk lewat sini."
+    "w6.deck":"Dasar dunia. Surat masuk lewat sini.",
+
+    "cat.pet":"Elus Cimol",
+    "cat.wake":"Mrrp. Gue gak tidur kok.",
+    "cat.w1.a":"Dia open to work. Gue open to camilan.",
+    "cat.w1.b":"Lu scroll, gue jalan. Kerjaan gue cuma itu.",
+    "cat.w2.a":"Semua alat di dinding ini pernah kebakaran. Minimal sekali.",
+    "cat.w2.b":"Router itu kotak yang anget. Itu kasur gue.",
+    "cat.w3.a":"Pelan-pelan. Production ada di bawah sini.",
+    "cat.w3.b":"Dua puluh tujuh modul. Gak ada satu pun yang ngasih makan kucing.",
+    "cat.w4.a":"Ada yang di balik login. Gue pernah ngintip. No comment.",
+    "cat.w4.b":"Banyak yang berkilau di sini. Yang nemu, yang punya.",
+    "cat.w5.a":"Makin dalam digali, makin tua bug-nya.",
+    "cat.w5.b":"Sebelas peran. Nol tidur siang. Gue gak paham sama dia.",
+    "cat.w6.a":"Udah dasar dunia. Rekrut dia, makanan gue naik kelas.",
+    "cat.w6.b":"Kirim email ke dia aja. Gue pernah nyoba ngetik. Isinya huruf J semua.",
+
+    "hud.gems":"Permata ditemukan",
+    "gem.take":"Ambil permata",
+    "ach.label":"ACHIEVEMENT",
+    "ach.g1":"Permata pertama. Di bawah masih ada lagi.",
+    "ach.all":"Semua permata kepungut. Gak ada yang ketinggalan di tanah.",
+    "ach.core":"Sampai ke Inti. Kebanyakan orang berhenti di halaman depan.",
+    "ach.pet":"Ngelus kucing. Dia bakal inget ini.",
+    "ach.cv":"Ambil CV-nya. Format yang paling dipercaya recruiter.",
+    "ach.konami":"Tiga puluh nyawa. Kebiasaan lama susah ilang.",
+    "gem.got":"Permata sudah diambil",
+    "hud.still":"Jeda animasi"
   }
 };

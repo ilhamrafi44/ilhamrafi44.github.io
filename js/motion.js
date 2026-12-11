@@ -19,6 +19,25 @@
 
   gsap.registerPlugin(ScrollTrigger);
 
+  /* A refresh jumps the page to measure it. With html's scroll-behavior:
+     smooth that jump is still animating when the measurement is taken, and
+     every trigger lands short by however far down you were: Cimol reached the
+     right edge halfway down the page. So while this file runs the page scrolls
+     instantly, and in-page links get their smooth scroll from script instead. */
+  document.documentElement.style.scrollBehavior = 'auto';
+  document.addEventListener('click', (e) => {
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest('a[href^="#"]');
+    const to = a && a.getAttribute('href').length > 1 && document.querySelector(a.getAttribute('href'));
+    if (!to) return;
+    e.preventDefault();
+    to.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
+    history.pushState(null, '', a.getAttribute('href'));
+    // what the native jump did for free: the next Tab continues from the target
+    if (!to.hasAttribute('tabindex')) to.setAttribute('tabindex', '-1');
+    to.focus({ preventScroll: true });
+  });
+
   /* Lazy images grow the page after ScrollTrigger has measured it, which
      leaves later triggers pointing at stale offsets — they never fire, and
      a gsap.from() that never fires leaves its target stuck at the offset it
@@ -126,10 +145,8 @@
     ease: 'sine.inOut', transformOrigin: 'center',
   });
 
-  /* Sky furniture moves on its own clock, independent of scroll. */
-  $$('.cloud').forEach((c, i) => {
-    gsap.to(c, { x: i % 2 ? 24 : -24, duration: 9 + i * 2.5, repeat: -1, yoyo: true, ease: 'sine.inOut' });
-  });
+  /* The sun turns on its own clock. Clouds, birds and the island drift in
+     CSS (world.css), so they keep living when this file never loads. */
   gsap.to('.sun', { rotate: 360, duration: 120, repeat: -1, ease: 'none', transformOrigin: 'center' });
 
   /* ═══════════ MACRO: depth ═══════════ */
@@ -142,10 +159,12 @@
       scrollTrigger: { trigger: world, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
     });
   });
-  $$('.cloud').forEach((cloud, i) => {
-    gsap.to(cloud, {
-      xPercent: i % 2 ? -130 : 130, ease: 'none',
-      scrollTrigger: { trigger: cloud.closest('.world'), start: 'top bottom', end: 'bottom top', scrub: 1.2 },
+  /* Buried things sit further back than the torches and ore: they drift
+     against the layer, so the ground reads as depth rather than a decal. */
+  $$('.terrain .far').forEach((el) => {
+    gsap.fromTo(el, { y: 16 }, {
+      y: -16, ease: 'none',
+      scrollTrigger: { trigger: el.closest('.world'), start: 'top bottom', end: 'bottom top', scrub: 0.8 },
     });
   });
 
@@ -155,7 +174,9 @@
      settles into an idle sway the moment you stop. */
   const rider = $('.cat--rider');
   if (rider) {
-    gsap.to(document.documentElement, {
+    // on .rider, not <html>: everything that reads --walk is inside it, and a
+    // custom property set on the root restyles all 1,300 nodes every frame
+    gsap.to('.rider', {
       '--walk': 1, ease: 'none',
       scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 0.35 },
     });
@@ -178,11 +199,13 @@
     });
     idleSway.play();
 
+    const box = $('.rider');   // carries is-moving, which kicks up dirt underground
     let last = scrollY, stopTimer;
     addEventListener('scroll', () => {
       const dir = scrollY - last;
       last = scrollY;
       if (Math.abs(dir) < 1) return;
+      box?.classList.add('is-moving');
       gsap.set(rider, { scaleX: dir > 0 ? 1 : -1 });
       if (tail) gsap.to(tail, { rotation: dir > 0 ? -18 : 18, duration: 0.25, transformOrigin: '85% 60%', overwrite: 'auto' });
       idleSway.pause();
@@ -190,10 +213,13 @@
       step.play();
       clearTimeout(stopTimer);
       stopTimer = setTimeout(() => {
+        box?.classList.remove('is-moving');
         step.pause();
         gsap.to([...legsF, ...legsB], { y: 0, duration: 0.2 });
         if (tail) gsap.to(tail, { rotation: 0, duration: 0.5, ease: 'elastic.out(1, 0.4)' });
-        gsap.to(rider, { y: 0, duration: 0.2, onComplete: () => idleSway.play() });
+        gsap.to(rider, { y: 0, duration: 0.2, onComplete: () => {
+          if (!document.documentElement.classList.contains('is-still')) idleSway.play();
+        } });
       }, 170);
     }, { passive: true });
   }
@@ -352,6 +378,22 @@
     });
   }
 
+  /* The HUD pause button (app.js) stops every endless loop. Only the loops:
+     a one-shot reveal paused halfway would leave text half-faded. */
+  // resume only what this paused: some loops (her step cycle) wait paused on purpose
+  let held = [];
+  const still = (on) => {
+    if (on) {
+      held = gsap.globalTimeline.getChildren(true, true, true).filter(t => t.repeat() === -1 && !t.paused());
+      held.forEach(t => t.pause());
+    } else {
+      held.forEach(t => t.resume());
+      held = [];
+    }
+  };
+  document.addEventListener('world:still', (e) => still(e.detail));
+  if (document.documentElement.classList.contains('is-still')) still(true);
+
   /* If the visitor turns reduced-motion on mid-session, stop everything and
      put every element back where the CSS says it belongs. */
   reduced.addEventListener('change', (e) => {
@@ -365,7 +407,7 @@
       .filter(x => x instanceof Element);
     gsap.globalTimeline.clear();
     if (touched.length) gsap.set([...new Set(touched)], { clearProps: 'all' });
-    document.documentElement.style.removeProperty('--walk');
+    $('.rider')?.style.removeProperty('--walk');
     for (const n of $$('.flow__n')) n.classList.remove('is-on');
   });
 })();

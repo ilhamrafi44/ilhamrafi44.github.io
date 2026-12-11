@@ -11,7 +11,7 @@
 
   .hud { font-size: 6px; gap: 7px; padding: 8px 10px; }
   .hud__l { gap: 9px; }
-  .hud__hp { font-size: 9px; }
+  .hud__hp { display: none; }   /* the gem count needs the room more than the hearts do */
   .ctl { min-width: 44px; min-height: 44px; padding: 0 5px; }  /* the project's own floor */
   .lang__opt, .ctl > span { padding: 5px 6px; }
 
@@ -106,8 +106,11 @@
    Forcing a white background is only half the job: every descendant keeps
    its own light colour, and the whole Strata section printed cream on white
    at 1.07:1. Force the text too, and reach the descendants. */
+/* at the narrowest the world name needs every pixel the depth would take */
+@media (max-width: 360px) { .hud__depth { display: none; } }
+
 @media print {
-  .hud, .terrain, .rider, .cat, .bugbox { display: none !important; }
+  .hud, .terrain, .turf, .lava, .gem, .toast, .rider, .cat, .bugbox { display: none !important; }
 
   html, body { background: #fff !important; }
   .world, .world * {

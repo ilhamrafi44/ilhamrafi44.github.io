@@ -14,10 +14,11 @@ css/panels.css      character sheet, arsenal, buttons
 css/worlds.css      per-world layout: chambers, mines, strata, core
 css/responsive.css  the phone layout, the laptop layout, print
 js/i18n.js          two editions, 120 keys each
-js/app.js           language, day/night, HUD world indicator — no dependencies
+js/app.js           language, day/night, HUD, Cimol, gems and achievements, the pause button — no dependencies
 js/motion.js        GSAP timelines; the ONLY file that touches a CDN
-tools/check.mjs     16 mechanical checks, in place of a test framework
+tools/check.mjs     18 mechanical checks, in place of a test framework
 tools/sync-defaults.mjs  regenerates index.html's English text from i18n.js
+tools/sprites.mjs   regenerates the pixel sprites from tools/sprites.txt
 tools/shoot.mjs     re-captures assets/shots/ by driving system Chrome
 assets/shots/       screenshots of the live sites
 ```
@@ -47,6 +48,16 @@ and numbers at 6–9px. Paragraphs are Space Grotesk; display headings are
 Archivo Black. This is the whole reason the page can be a game and still be
 read by someone skimming it in seven seconds.
 
+## The game layer
+
+The world is decorated and played, never required. Pixel sprites are ASCII in
+`tools/sprites.txt` (one letter per pixel), generated into `index.html` by
+`node tools/sprites.mjs`. Cimol walks with scroll progress and can be petted;
+one gem sits in the empty band at the bottom of each world; achievements toast
+in the corner. Progress is saved in `localStorage` and survives it throwing.
+Every loop stops off screen, under `prefers-reduced-motion`, and with the HUD's
+pause button.
+
 ## Running the checks
 
 ```bash
@@ -62,6 +73,7 @@ real bug in this repo:
 | check | what it asserts |
 |---|---|
 | `defaults` | index.html's English text matches `js/i18n.js` |
+| `sprites` | the pixel sprites in index.html match `tools/sprites.txt` |
 | `i18n` | both editions have identical keys, none unused, no HTML entities in values |
 | `assets` | every local `src`/`href` resolves on disk |
 | `external` | every outbound link answers (401/403/429/999 count as alive-but-bot-guarded) |
@@ -69,6 +81,7 @@ real bug in this repo:
 | `contrast` | every text/background pair meets WCAG AA, both themes, both editions |
 | `nojs` | nothing is visible only with scripts, and no i18n element is a placeholder |
 | `reducedmotion` | no CSS animation and no DOM-targeting tween under `reduce` |
+| `motionsafe` | nothing is left invisible after a full scroll with all motion running |
 | `nogsap` | with cdnjs blocked: no errors, nothing hidden, the whole world still scrollable |
 | `strata` | seams run strictly oldest-last; every vein starts inside its host role |
 | `sealedtiles` | every tile has a status; archived and private carry no link; no broken images |
