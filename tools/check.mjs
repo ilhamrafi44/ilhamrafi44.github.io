@@ -387,7 +387,7 @@ checks.nojs = async (ctx) => {
   if (r.textLen < 100) problems.push(`only ${r.textLen} chars of text without JS`);
   // Once the character sheet exists, all six recruiter facts must be in the DOM.
   if (r.facts.length) {
-    const need = ['name', 'role', 'now', 'prev1', 'prev2', 'edu'];
+    const need = ['name', 'role', 'prev1', 'prev2', 'prev3', 'edu'];
     const miss = need.filter(f => !r.facts.includes(f));
     if (miss.length) problems.push(`recruiter facts missing: ${miss.join(', ')}`);
   }
@@ -743,7 +743,7 @@ checks.tooltip = async (ctx) => {
 // The seven-second test. A recruiter reads six things and leaves; if any of
 // them needs a scroll, the page has failed before it started. The Indonesian
 // edition is the one that breaks first — its strings run longer.
-const FACTS = ['name', 'role', 'open', 'now', 'prev1', 'prev2', 'edu', 'stack', 'cv'];
+const FACTS = ['name', 'role', 'open', 'prev1', 'prev2', 'prev3', 'edu', 'stack', 'cv'];
 
 checks.abovefold = async (ctx) => {
   const page = await ctx.browser.newPage();

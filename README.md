@@ -13,7 +13,7 @@ css/world.css       HUD, world shell, terrain, the cat
 css/panels.css      character sheet, arsenal, buttons
 css/worlds.css      per-world layout: chambers, mines, strata, core
 css/responsive.css  the phone layout, the laptop layout, print
-js/i18n.js          two editions, 120 keys each
+js/i18n.js          two editions, 134 keys each
 js/app.js           language, day/night, HUD, Cimol, gems and achievements, the pause button — no dependencies
 js/motion.js        GSAP timelines; the ONLY file that touches a CDN
 tools/check.mjs     18 mechanical checks, in place of a test framework
